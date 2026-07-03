@@ -1,0 +1,315 @@
+{
+  "artifacts": {
+    "rank_csv": "data\\snapshots\\universe_presample_rank.csv",
+    "rank_csv_sha256": "87a9dae9453b3eec54b2490396a5e72bf62d818463072948db9ca11d1b5cecf9"
+  },
+  "asset_endpoint": "https://paper-api.alpaca.markets/v2/assets",
+  "candidate_count": 2948,
+  "context_only": [
+    "SPY",
+    "QQQ"
+  ],
+  "feed": "sip",
+  "generated_at_utc": "2026-07-03T09:20:19Z",
+  "n_stocks": 18,
+  "presample": {
+    "end": "2023-06-30",
+    "start": "2023-01-03"
+  },
+  "ranked_symbol_count": 2452,
+  "symbols": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "AMD",
+    "META",
+    "GOOGL",
+    "AVGO",
+    "INTC",
+    "ADBE",
+    "PYPL",
+    "COIN",
+    "QCOM",
+    "MU",
+    "COST",
+    "TXN",
+    "CSCO",
+    "SPY",
+    "QQQ"
+  ],
+  "task": "B-101",
+  "top_50_by_median_dollar_volume": [
+    {
+      "median_dollar_volume": 28026799176.32,
+      "n_days": 124,
+      "symbol": "TSLA"
+    },
+    {
+      "median_dollar_volume": 11485868060.400002,
+      "n_days": 124,
+      "symbol": "NVDA"
+    },
+    {
+      "median_dollar_volume": 9947469287.43,
+      "n_days": 124,
+      "symbol": "AAPL"
+    },
+    {
+      "median_dollar_volume": 8100039367.48,
+      "n_days": 124,
+      "symbol": "MSFT"
+    },
+    {
+      "median_dollar_volume": 6752148498.32,
+      "n_days": 124,
+      "symbol": "AMZN"
+    },
+    {
+      "median_dollar_volume": 5663562392.84,
+      "n_days": 124,
+      "symbol": "AMD"
+    },
+    {
+      "median_dollar_volume": 4956238760.65,
+      "n_days": 124,
+      "symbol": "META"
+    },
+    {
+      "median_dollar_volume": 3632879182.62,
+      "n_days": 124,
+      "symbol": "GOOGL"
+    },
+    {
+      "median_dollar_volume": 1459197955.35,
+      "n_days": 124,
+      "symbol": "AVGO"
+    },
+    {
+      "median_dollar_volume": 1259222677.71,
+      "n_days": 124,
+      "symbol": "INTC"
+    },
+    {
+      "median_dollar_volume": 1157454457.17,
+      "n_days": 124,
+      "symbol": "ADBE"
+    },
+    {
+      "median_dollar_volume": 1001466840.105,
+      "n_days": 124,
+      "symbol": "PYPL"
+    },
+    {
+      "median_dollar_volume": 938271585.28,
+      "n_days": 124,
+      "symbol": "COIN"
+    },
+    {
+      "median_dollar_volume": 924782907.13,
+      "n_days": 124,
+      "symbol": "QCOM"
+    },
+    {
+      "median_dollar_volume": 922286589.345,
+      "n_days": 124,
+      "symbol": "MU"
+    },
+    {
+      "median_dollar_volume": 888997826.325,
+      "n_days": 124,
+      "symbol": "COST"
+    },
+    {
+      "median_dollar_volume": 871125299.22,
+      "n_days": 124,
+      "symbol": "TXN"
+    },
+    {
+      "median_dollar_volume": 861092050.8800001,
+      "n_days": 124,
+      "symbol": "CSCO"
+    },
+    {
+      "median_dollar_volume": 813220338.0,
+      "n_days": 124,
+      "symbol": "BKNG"
+    },
+    {
+      "median_dollar_volume": 798332305.6899999,
+      "n_days": 124,
+      "symbol": "TMUS"
+    },
+    {
+      "median_dollar_volume": 779548282.89,
+      "n_days": 124,
+      "symbol": "WMT"
+    },
+    {
+      "median_dollar_volume": 773958538.12,
+      "n_days": 124,
+      "symbol": "PEP"
+    },
+    {
+      "median_dollar_volume": 754882054.25,
+      "n_days": 124,
+      "symbol": "PANW"
+    },
+    {
+      "median_dollar_volume": 744053652.81,
+      "n_days": 124,
+      "symbol": "AMAT"
+    },
+    {
+      "median_dollar_volume": 722307940.225,
+      "n_days": 124,
+      "symbol": "ENPH"
+    },
+    {
+      "median_dollar_volume": 680756212.62,
+      "n_days": 124,
+      "symbol": "INTU"
+    },
+    {
+      "median_dollar_volume": 674422027.0,
+      "n_days": 124,
+      "symbol": "LRCX"
+    },
+    {
+      "median_dollar_volume": 662342640.45,
+      "n_days": 124,
+      "symbol": "CMCSA"
+    },
+    {
+      "median_dollar_volume": 648394439.665,
+      "n_days": 124,
+      "symbol": "ADI"
+    },
+    {
+      "median_dollar_volume": 637870450.4000001,
+      "n_days": 124,
+      "symbol": "ABNB"
+    },
+    {
+      "median_dollar_volume": 610016979.0,
+      "n_days": 124,
+      "symbol": "SBUX"
+    },
+    {
+      "median_dollar_volume": 590693651.385,
+      "n_days": 124,
+      "symbol": "LIN"
+    },
+    {
+      "median_dollar_volume": 577787372.65,
+      "n_days": 124,
+      "symbol": "MELI"
+    },
+    {
+      "median_dollar_volume": 563980439.34,
+      "n_days": 124,
+      "symbol": "ON"
+    },
+    {
+      "median_dollar_volume": 556855295.5,
+      "n_days": 124,
+      "symbol": "AMGN"
+    },
+    {
+      "median_dollar_volume": 541962144.0999999,
+      "n_days": 124,
+      "symbol": "LULU"
+    },
+    {
+      "median_dollar_volume": 526617390.56000006,
+      "n_days": 124,
+      "symbol": "CRWD"
+    },
+    {
+      "median_dollar_volume": 522729694.805,
+      "n_days": 124,
+      "symbol": "MRVL"
+    },
+    {
+      "median_dollar_volume": 485101024.5,
+      "n_days": 124,
+      "symbol": "MRNA"
+    },
+    {
+      "median_dollar_volume": 449810286.81,
+      "n_days": 124,
+      "symbol": "ISRG"
+    },
+    {
+      "median_dollar_volume": 448238809.9,
+      "n_days": 124,
+      "symbol": "KLAC"
+    },
+    {
+      "median_dollar_volume": 448003581.86,
+      "n_days": 124,
+      "symbol": "REGN"
+    },
+    {
+      "median_dollar_volume": 443341233.74,
+      "n_days": 124,
+      "symbol": "GILD"
+    },
+    {
+      "median_dollar_volume": 416200929.955,
+      "n_days": 124,
+      "symbol": "RIVN"
+    },
+    {
+      "median_dollar_volume": 411333294.98,
+      "n_days": 124,
+      "symbol": "MDLZ"
+    },
+    {
+      "median_dollar_volume": 410604969.42499995,
+      "n_days": 124,
+      "symbol": "ROKU"
+    },
+    {
+      "median_dollar_volume": 406015946.83,
+      "n_days": 124,
+      "symbol": "CSX"
+    },
+    {
+      "median_dollar_volume": 400329892.03,
+      "n_days": 124,
+      "symbol": "VRTX"
+    },
+    {
+      "median_dollar_volume": 399719648.85,
+      "n_days": 124,
+      "symbol": "ADP"
+    },
+    {
+      "median_dollar_volume": 392224060.595,
+      "n_days": 124,
+      "symbol": "NXPI"
+    }
+  ],
+  "traded_symbols": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "AMD",
+    "META",
+    "GOOGL",
+    "AVGO",
+    "INTC",
+    "ADBE",
+    "PYPL",
+    "COIN",
+    "QCOM",
+    "MU",
+    "COST",
+    "TXN",
+    "CSCO"
+  ]
+}

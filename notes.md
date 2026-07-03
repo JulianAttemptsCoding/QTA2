@@ -47,3 +47,16 @@
 - Q0 gate criteria re-checked: B-001 local install/tests/smoke script PASS with documented missing `make` executable caveat; B-002 Alpaca data gate PASS; B-003 Cloud Build + Vertex probe PASS.
 - Re-read QC_AUDIT.md Master Checklist delta: N-04 and N-10 remain designed controls pending Q1/Q4/Q5 artifacts, but Q0 data/feed prerequisites are now satisfied; N-14 improved from plan-only to Cloud Build/Vertex probe verified. Heavy Q3 jobs still must use Vertex CPU and require a spot/scheduling solution before launch.
 - Gate result: Q0-PASS.
+
+## [2026-07-03T09:20:33Z] Q1/B-101
+- Implemented `scripts/q1_snapshot.py freeze-universe` and pure helpers in `src/analogdex/data/snapshot.py`.
+- Added tests for candidate filtering, median dollar-volume ranking, universe selection, and batching.
+- Assumption logged: the prompt's P-06 phrase "all 22 symbols" conflicts with PROTOCOL.md/configs/universe.yaml top 18 + SPY + QQQ (=20 total). Because PROTOCOL.md and universe constants are immutable, B-101 follows top18+2 and treats "22" as an arithmetic typo unless a future protocol addendum says otherwise.
+- Ran `pytest -q`: 28 passed in 22.08s before live freeze.
+- Ran `python scripts/q1_snapshot.py freeze-universe --feed sip --batch-size 100 --out-dir data/snapshots`: success.
+- Alpaca assets after registered common-stock filter: 2948 candidates; ranked symbols with presample daily bars: 2452.
+- Frozen traded symbols: TSLA, NVDA, AAPL, MSFT, AMZN, AMD, META, GOOGL, AVGO, INTC, ADBE, PYPL, COIN, QCOM, MU, COST, TXN, CSCO.
+- Context-only symbols: SPY, QQQ.
+- Wrote `data/snapshots/universe.json`; SHA-256 printed by script: 6016a9713a0b279e63c6cc7be697bdd8824503108a98b41750bcf5fc6dc3af11.
+- `data/snapshots/universe_presample_rank.csv` remains ignored as a local artifact; `universe.json` is allowed by .gitignore for the freeze commit.
+- Post-task QA: `pytest -q` 28 passed in 25.75s.

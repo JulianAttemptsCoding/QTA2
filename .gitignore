@@ -3,6 +3,8 @@ __pycache__/
 .pytest_cache/
 .env
 data/raw/
-data/snapshots/
+data/snapshots/*
+!data/snapshots/universe.json
+!data/snapshots/SNAPSHOT_MANIFEST.json
 runs/
 *.jsonl
