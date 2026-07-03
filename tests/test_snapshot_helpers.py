@@ -1,6 +1,7 @@
 import pandas as pd
 
 from analogdex.data.snapshot import (
+    build_snapshot_manifest,
     chunked,
     is_common_stock_candidate,
     rank_by_median_dollar_volume,
@@ -39,3 +40,16 @@ def test_rank_and_select_universe_excludes_context_until_end():
 
 def test_chunked():
     assert list(chunked(["a", "b", "c"], 2)) == [["a", "b"], ["c"]]
+
+
+def test_build_snapshot_manifest(tmp_path):
+    a = tmp_path / "a.txt"
+    b = tmp_path / "sub" / "b.txt"
+    b.parent.mkdir()
+    a.write_text("alpha")
+    b.write_text("beta")
+    manifest = build_snapshot_manifest("r1", [b, a], tmp_path, "gs://bucket/prefix")
+    assert manifest["run_id"] == "r1"
+    assert manifest["gcs_uri"] == "gs://bucket/prefix/"
+    assert [f["relative_path"] for f in manifest["files"]] == ["a.txt", "sub\\b.txt"]
+    assert all(len(f["sha256"]) == 64 for f in manifest["files"])

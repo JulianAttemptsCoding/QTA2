@@ -60,3 +60,16 @@
 - Wrote `data/snapshots/universe.json`; SHA-256 printed by script: 6016a9713a0b279e63c6cc7be697bdd8824503108a98b41750bcf5fc6dc3af11.
 - `data/snapshots/universe_presample_rank.csv` remains ignored as a local artifact; `universe.json` is allowed by .gitignore for the freeze commit.
 - Post-task QA: `pytest -q` 28 passed in 25.75s.
+
+## [2026-07-03T09:59:54Z] Q1/B-102
+- Extended `scripts/q1_snapshot.py` with `pull-snapshots`; added parquet snapshot manifests and GCS upload support.
+- Added `pyarrow>=15.0` to pyproject.toml and environment.yml because parquet snapshots are now a required path.
+- Created GCS bucket `gs://project-c779f701-1a49-4a58-b54-analogdex` in us-central1 with uniform bucket-level access after verifying it did not exist.
+- First full pull run `q1_20260703T092402Z` fetched and wrote all parquet snapshots, then failed at manifest creation due a Windows relative-path bug. Fixed path resolution and added reuse-existing recovery.
+- First upload recovery exposed a GCS destination bug that copied parquets to the snapshot root; second exposed nested run-id copying. Canonical run was moved to fresh run id `q1_20260703T095527Z`; partial GCS copies are noncanonical and ignored by the manifest.
+- Canonical B-102 command: `python scripts/q1_snapshot.py pull-snapshots --feed sip --batch-size 5 --out-dir data/snapshots --run-id q1_20260703T095527Z --reuse-existing --upload`.
+- Canonical GCS prefix: `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/snapshots/q1_20260703T095527Z/`.
+- GCS listing confirmed: bars_5min_raw.parquet, daily_ohlc.parquet, session_frame.parquet, universe.json, SNAPSHOT_MANIFEST.json.
+- Snapshot row counts: 5-min raw 2783793; daily OHLC 17500; session_frame 1363393; ticker-session groups 17500.
+- Snapshot hashes in `data/snapshots/SNAPSHOT_MANIFEST.json`: bars_5min_raw 869a32e24cd180fdab80bd234fecd16d8e7eecd6f541e24a8f37d864dfe94a54; daily_ohlc 8ee2b591e2d9b77143d19d304360a2bfab76174952e15845d760f1b655809ea6; session_frame 8500425f3621c288c5da92170466ca6b59036292c680a706393124ae647449ab; universe 6016a9713a0b279e63c6cc7be697bdd8824503108a98b41750bcf5fc6dc3af11.
+- Post-task QA: `pytest -q` 29 passed in 24.17s; after manifest session-count refresh, `pytest -q` 29 passed in 25.32s.

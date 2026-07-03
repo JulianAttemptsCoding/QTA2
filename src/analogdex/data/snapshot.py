@@ -116,3 +116,23 @@ def chunked(items: Iterable[str], size: int) -> Iterable[list[str]]:
             batch = []
     if batch:
         yield batch
+
+
+def build_snapshot_manifest(run_id: str, files: list[Path], local_root: Path, gcs_uri: str) -> dict:
+    root = local_root.resolve()
+    entries = []
+    for path in sorted(files, key=lambda p: str(p)):
+        resolved = path.resolve()
+        entries.append(
+            {
+                "path": str(resolved),
+                "relative_path": str(resolved.relative_to(root)),
+                "bytes": resolved.stat().st_size,
+                "sha256": sha256_file(resolved),
+            }
+        )
+    return {
+        "run_id": run_id,
+        "gcs_uri": gcs_uri.rstrip("/") + "/",
+        "files": entries,
+    }

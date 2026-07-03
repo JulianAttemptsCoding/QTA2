@@ -1,0 +1,65 @@
+{
+  "date_range": {
+    "end": "2026-06-30",
+    "start": "2023-01-03"
+  },
+  "feed": "sip",
+  "files": [
+    {
+      "bytes": 82845805,
+      "path": "C:\\Users\\bubga.JULIAN-LAPTOPE2\\OneDrive\\Desktop\\coding\\currect QR\\codex-LSTM\\data\\snapshots\\q1_20260703T095527Z\\bars_5min_raw.parquet",
+      "relative_path": "data\\snapshots\\q1_20260703T095527Z\\bars_5min_raw.parquet",
+      "sha256": "869a32e24cd180fdab80bd234fecd16d8e7eecd6f541e24a8f37d864dfe94a54"
+    },
+    {
+      "bytes": 789545,
+      "path": "C:\\Users\\bubga.JULIAN-LAPTOPE2\\OneDrive\\Desktop\\coding\\currect QR\\codex-LSTM\\data\\snapshots\\q1_20260703T095527Z\\daily_ohlc.parquet",
+      "relative_path": "data\\snapshots\\q1_20260703T095527Z\\daily_ohlc.parquet",
+      "sha256": "8ee2b591e2d9b77143d19d304360a2bfab76174952e15845d760f1b655809ea6"
+    },
+    {
+      "bytes": 5030357,
+      "path": "C:\\Users\\bubga.JULIAN-LAPTOPE2\\OneDrive\\Desktop\\coding\\currect QR\\codex-LSTM\\data\\snapshots\\q1_20260703T095527Z\\session_frame.parquet",
+      "relative_path": "data\\snapshots\\q1_20260703T095527Z\\session_frame.parquet",
+      "sha256": "8500425f3621c288c5da92170466ca6b59036292c680a706393124ae647449ab"
+    },
+    {
+      "bytes": 6465,
+      "path": "C:\\Users\\bubga.JULIAN-LAPTOPE2\\OneDrive\\Desktop\\coding\\currect QR\\codex-LSTM\\data\\snapshots\\universe.json",
+      "relative_path": "data\\snapshots\\universe.json",
+      "sha256": "6016a9713a0b279e63c6cc7be697bdd8824503108a98b41750bcf5fc6dc3af11"
+    }
+  ],
+  "gcs_uri": "gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/snapshots/q1_20260703T095527Z/",
+  "generated_at_utc": "2026-07-03T09:59:01Z",
+  "row_counts": {
+    "bars_5min_raw": 2783793,
+    "daily_ohlc": 17500,
+    "session_frame": 1363393,
+    "sessions": 17500
+  },
+  "run_id": "q1_20260703T095527Z",
+  "symbols": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "AMD",
+    "META",
+    "GOOGL",
+    "AVGO",
+    "INTC",
+    "ADBE",
+    "PYPL",
+    "COIN",
+    "QCOM",
+    "MU",
+    "COST",
+    "TXN",
+    "CSCO",
+    "SPY",
+    "QQQ"
+  ],
+  "task": "B-102"
+}
