@@ -125,3 +125,73 @@
 - Root cause: worker parser did not pass unknown task-specific args through to the task script.
 - Fix: switched `analogdex.infra.vertex_worker` to `parse_known_args()` and added parser pass-through test.
 - QA after fix: `pytest -q` 36 passed in 48.57s.
+- Rebuilt worker image with Cloud Build ID ae33b902-1635-434d-b1e8-da81421da2b0; image `us-central1-docker.pkg.dev/project-c779f701-1a49-4a58-b54/analogdex/worker:20260703-104144`; digest sha256:99483c2a0846c3c86d3a8f771f97774f0dfb9b5ac9829828d8e4ede0d80f884f.
+- Relaunched Vertex Spot fit sweep on n2-standard-16: projects/987318647780/locations/us-central1/customJobs/8288069180742172672.
+
+## [2026-07-03T10:58:11Z] Q3/B-301-POLL
+- 10-minute roll-up: retry fit job projects/987318647780/locations/us-central1/customJobs/8288069180742172672 is JOB_STATE_RUNNING.
+- GCS progress check found 19 `fit_*.parquet` shard files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- No local heavy computation started.
+
+## [2026-07-03T11:07:37Z] Q3/B-301-POLL
+- 20-minute roll-up: retry fit job projects/987318647780/locations/us-central1/customJobs/8288069180742172672 is still running.
+- GCS progress check found 34 `fit_*.parquet` shard files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- No local heavy computation started.
+
+## [2026-07-03T11:17:06Z] Q3/B-301-POLL
+- 30-minute roll-up: retry fit job projects/987318647780/locations/us-central1/customJobs/8288069180742172672 is still running.
+- GCS progress check found 48 `fit_*.parquet` shard files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- No local heavy computation started.
+
+## [2026-07-03T11:26:23Z] Q3/B-301-POLL
+- 40-minute roll-up: retry fit job projects/987318647780/locations/us-central1/customJobs/8288069180742172672 is still running.
+- GCS progress check found 63 `fit_*.parquet` shard files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- No local heavy computation started.
+
+## [2026-07-03T11:29:24Z] Q3/B-301-PARALLEL-RELAUNCH
+- Cancelled monolithic retry job projects/987318647780/locations/us-central1/customJobs/8288069180742172672 to avoid multi-hour sequential runtime; terminal state JOB_STATE_CANCELLED at 2026-07-03T11:27:52Z.
+- Rationale: shard outputs are resume-safe and existing files are skipped. Relaunched disjoint ticker groups after cancellation to avoid write races.
+- Uploaded per-group manifests `manifest_q3_20260703T101954Z_fit_g1.json` through `fit_g4.json`.
+- Launched Vertex Spot n2-standard-16 group jobs:
+- g1 TSLA,NVDA,AAPL,MSFT,AMZN: projects/987318647780/locations/us-central1/customJobs/8734066281340207104.
+- g2 AMD,META,GOOGL,AVGO,INTC: projects/987318647780/locations/us-central1/customJobs/9019481907724812288.
+- g3 ADBE,PYPL,COIN,QCOM,MU: projects/987318647780/locations/us-central1/customJobs/8440769355607703552.
+- g4 COST,TXN,CSCO,SPY,QQQ: projects/987318647780/locations/us-central1/customJobs/6839739688077492224.
+
+## [2026-07-03T11:41:22Z] Q3/B-301-POLL
+- 10-minute group-job roll-up: g1 and g3 are JOB_STATE_RUNNING; g2 and g4 remain JOB_STATE_PENDING.
+- GCS progress check found 97 `fit_*.parquet` shard files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- No local heavy computation started.
+
+## [2026-07-03T11:50:50Z] Q3/B-301-POLL
+- 20-minute group-job roll-up: g1 and g3 are JOB_STATE_RUNNING; g2 and g4 remain JOB_STATE_PENDING.
+- GCS progress check found 124 `fit_*.parquet` shard files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- No local heavy computation started.
+
+## [2026-07-03T12:11:41Z] Q3/B-301-POLL
+- 30-minute group-job roll-up: g1 and g3 are JOB_STATE_SUCCEEDED; g2 and g4 are JOB_STATE_RUNNING.
+- GCS progress check found 183 `fit_*.parquet` shard files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- No local heavy computation started.
+
+## [2026-07-03T12:21:21Z] Q3/B-301-POLL
+- 40-minute group-job roll-up: g1 and g3 are JOB_STATE_SUCCEEDED; g2 and g4 are JOB_STATE_RUNNING.
+- GCS progress check found 212 `fit_*.parquet` shard files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- No local heavy computation started.
+
+## [2026-07-03T12:30:37Z] Q3/B-301-POLL
+- 50-minute group-job roll-up: g1 and g3 are JOB_STATE_SUCCEEDED; g2 and g4 are JOB_STATE_RUNNING.
+- GCS progress check found 240 `fit_*.parquet` shard files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- No local heavy computation started.
+
+## [2026-07-03T12:39:56Z] Q3/B-301-POLL
+- 60-minute group-job roll-up: g1 and g3 are JOB_STATE_SUCCEEDED; g2 and g4 are JOB_STATE_RUNNING.
+- GCS progress check found 268 of expected 280 `fit_*.parquet` shard files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- No local heavy computation started.
+
+## [2026-07-03T12:47:34Z] Q3/B-301
+- Fit sweep complete on Vertex Spot CPU; no local full-sample fit sweep run.
+- Final GCS shard count: 280 of expected 280 `fit_*.parquet` files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- Terminal group job states: g1/g2/g3/g4 all JOB_STATE_SUCCEEDED.
+- Failed first attempt: projects/987318647780/locations/us-central1/customJobs/9220032828631154688 (arg parser failure fixed).
+- Cancelled monolithic retry after partial progress: projects/987318647780/locations/us-central1/customJobs/8288069180742172672.
+- Post-task QA: `pytest -q` 36 passed in 29.02s.

@@ -1,10 +1,8 @@
 {
   "phase": "Q3",
-  "last_completed_task": "B-201",
-  "active_jobs": [
-    "projects/987318647780/locations/us-central1/customJobs/9220032828631154688"
-  ],
-  "budget_est_usd": 0.03,
+  "last_completed_task": "B-301",
+  "active_jobs": [],
+  "budget_est_usd": 0.81,
   "blockers": [],
   "verdict": null
 }
