@@ -47,7 +47,26 @@ def symbolize_panel(bars: pd.DataFrame) -> pd.DataFrame:
     out = []
     for (tk, day), g in bars.sort_values(["ticker", "session_date", "bar_idx"]) \
                             .groupby(["ticker", "session_date"], sort=True):
-        for row in symbolize_session(g["close"].to_numpy()):
+        if len(g) < FULL_SESSION_MIN_BARS:
+            continue
+        by_idx = {
+            int(r.bar_idx): float(r.close)
+            for r in g[["bar_idx", "close"]].itertuples(index=False)
+            if np.isfinite(r.close) and float(r.close) > 0
+        }
+        if len(by_idx) < FULL_SESSION_MIN_BARS:
+            continue
+        log_by_idx = {i: float(np.log(c)) for i, c in by_idx.items()}
+        for a in ANCHORS:
+            needed = list(range(a - W + 1, a + 1))
+            if a not in by_idx or any(i not in by_idx for i in needed):
+                continue
+            window = np.array([log_by_idx[i] for i in needed], dtype=float)
+            fit = fit_window(window)
+            row = {"anchor": a, "symbol": fit.symbol, "pen_loss": fit.pen_loss,
+                   "close": by_idx[a]}
+            for h in HORIZONS:
+                row[f"fwd_{h}"] = float(log_by_idx[a + h] - log_by_idx[a]) if a + h in log_by_idx else np.nan
             out.append({"ticker": tk, "session_date": day, **row})
     return pd.DataFrame(out)
 

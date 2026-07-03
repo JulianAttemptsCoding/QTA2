@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from analogdex.library import EMBARGO_DAYS, Forecast, build_states, query
-from analogdex.symbols import (ANCHORS, HORIZONS, symbolize_session,
+from analogdex.symbols import (ANCHORS, HORIZONS, symbolize_panel, symbolize_session,
                                tercile_bounds, tercile_of)
 
 
@@ -19,6 +19,18 @@ def test_symbolize_session_anchor_and_horizon_geometry():
 
 def test_short_session_dropped():
     assert symbolize_session(100 + np.arange(60, dtype=float)) == []
+
+
+def test_symbolize_panel_uses_actual_bar_idx_for_gaps():
+    rows = []
+    missing = {47}
+    for idx in range(1, 79):
+        if idx in missing:
+            continue
+        rows.append({"ticker": "AAA", "session_date": "2024-01-02", "bar_idx": idx, "close": 100.0 + idx})
+    sym = symbolize_panel(pd.DataFrame(rows))
+    assert 48 not in set(sym["anchor"])
+    assert 36 in set(sym["anchor"])
 
 
 def test_terciles():

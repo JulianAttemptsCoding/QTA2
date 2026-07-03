@@ -195,3 +195,17 @@
 - Failed first attempt: projects/987318647780/locations/us-central1/customJobs/9220032828631154688 (arg parser failure fixed).
 - Cancelled monolithic retry after partial progress: projects/987318647780/locations/us-central1/customJobs/8288069180742172672.
 - Post-task QA: `pytest -q` 36 passed in 29.02s.
+
+## [2026-07-03T12:49:18Z] Q3/B-302-LAUNCH
+- Wrote and uploaded RunManifest `manifest_q3_20260703T101954Z_knn.json` to `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- Launched Vertex Spot raw-shape kNN window job on n2-standard-32: projects/987318647780/locations/us-central1/customJobs/1301367677574447104.
+- Args: `--task=knn-windows`, snapshot `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/snapshots/q1_20260703T095527Z`, output `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z`.
+
+## [2026-07-03T13:22:29Z] Q3/BUGFIX
+- Q3 reconciliation failed for run q3_20260703T101954Z: fit/kNN shard counts existed, but row counts were lower than the original expected-session calculation.
+- Root cause: old `symbolize_panel` and kNN window logic used nth present row position rather than actual `bar_idx`, shifting anchors in sessions with missing slots. This violated the registered anchor-slot semantics.
+- Fix: `symbolize_panel`, `knn_windows_for_ticker`, leakage checks, and expected anchor counts now require actual `bar_idx` windows and actual in-session horizon bars.
+- Added tests for missing-bar anchor behavior.
+- Reran Q2 label sanity under corrected logic: PASS; rows 1546; none rate 0.00%; top label sigmoid 34.02%.
+- Old Q3 artifacts under q3_20260703T101954Z are invalid for statistics and will not be used. New Q3 run id required.
+- QA after fix: `pytest -q` 38 passed in 27.98s.

@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from analogdex.symbols import HORIZONS, symbolize_session
+from analogdex.symbols import HORIZONS, symbolize_panel
 
 
 def sample_forward_geometry_checks(
@@ -19,14 +19,14 @@ def sample_forward_geometry_checks(
     for idx in picks:
         (ticker, session_date), group = grouped[int(idx)]
         g = group.sort_values("bar_idx")
-        max_bar = int(g["bar_idx"].max())
-        rows = symbolize_session(g["close"].to_numpy())
-        for row in rows:
+        present = set(int(v) for v in g["bar_idx"].to_numpy())
+        rows = symbolize_panel(g)
+        for _, row in rows.iterrows():
             anchor = int(row["anchor"])
             for h in HORIZONS:
                 value = row[f"fwd_{h}"]
                 finite = bool(np.isfinite(value))
-                inside = anchor + h <= max_bar
+                inside = anchor + h in present
                 checks.append(
                     {
                         "ticker": ticker,
