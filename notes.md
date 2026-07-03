@@ -15,3 +15,14 @@
 - Attempted environment repair: `conda install -y -c conda-forge make` reported transaction verification errors; `choco install make -y --no-progress` failed without elevated permissions/lock access.
 - Ran direct smoke command `python scripts/q2_fit_smoke.py`: planted sigmoid-label fraction 0.82; real hit-rate 1.00 on n=7; placebo n=0; printed `GATE Q2 SMOKE: PASS`.
 - QA: code-level B-001 checks are green; exact `make smoke` wrapper remains an environment-tooling caveat, not a study hard blocker under section 10.
+
+## [2026-07-03T08:54:17Z] Q0/B-002
+- Implemented `scripts/q0_gate_data.py` as the live Alpaca Q0 gate and added pure helpers in `src/analogdex/data/q0_gate.py`.
+- Added unit tests for environment parsing, session summaries, feed choice, depth checks, and report rendering.
+- Ran `pytest -q`: 23 passed in 21.74s before live gate.
+- Ran `python scripts/q0_gate_data.py`: PASS; wrote `docs/Q0_REPORT.md`.
+- Q0 feed matrix: default, iex, and sip all reached earliest session 2023-01-03 with median 78 bars/session on the SPY/AAPL/MSFT/NVDA probe.
+- Selected downstream feed: sip.
+- Daily bars for CS: PASS; 3500 rows from 2023-01-03 through 2026-06-30.
+- Assets enumeration: PASS via paper API endpoint; 11382 active tradable US equities on allowed exchanges.
+- Post-task QA: `pytest -q` 23 passed in 21.94s.
