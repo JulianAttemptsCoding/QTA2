@@ -340,3 +340,12 @@
 - Added unit tests for registered trial counting, actual-`bar_idx` momentum geometry, non-overlap execution, and cost-aware daily scoring.
 - QA before Q4 statistics: `pytest -q` 42 passed in 29.42s.
 - No Q4 statistics computed before this implementation QA entry.
+
+## [2026-07-03T17:10:00Z] Q4/B-402-B-403
+- Ran `scripts/q4_cpcv_eval.py` from corrected Q3 artifacts `data/shards/q3_20260703T132735Z`.
+- CPCV completed 15 splits and wrote `docs/Q4_CV_REPORT.md` plus `docs/Q4_CV_SUMMARY.json`.
+- Registered trial medians were produced for all 13 rows; placebo was reported separately.
+- Selected Protocol dictionary winner for Q5: trial 6 `dictionary_k2_h24`, median net Sharpe -14.0389.
+- Q5 DSR input variance across the 13 CV-median Sharpes: 77.840236.
+- Weak/negative CV performance is not a kill; per PLAN, Q5 runs once regardless.
+- Post-task QA: `pytest -q` 42 passed in 28.56s.
