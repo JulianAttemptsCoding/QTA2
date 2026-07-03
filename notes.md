@@ -85,3 +85,17 @@
 - Q1 gate criteria re-checked: universe frozen in commit 678eaa0 before full 5-minute snapshot pull; canonical snapshots hashed and uploaded to GCS under run id q1_20260703T095527Z; leakage checks pass.
 - Re-read QC_AUDIT.md Master Checklist delta: N-04 same-session geometry now has live snapshot spot-check evidence in addition to unit tests; N-07 universe selection is frozen from presample ADV; N-15 raw data remains gitignored with only universe and manifest committed.
 - Gate result: Q1-PASS.
+
+## [2026-07-03T10:10:58Z] Q2/B-201
+- Implemented `scripts/q2_label_sanity.py` and `analogdex.label_sanity` for the one-month real-label sanity gate.
+- Added tests for label summary flags and ticker-slot entropy.
+- Ran `pytest -q`: 32 passed in 28.25s before live label sanity.
+- Ran `python scripts/q2_label_sanity.py --manifest data/snapshots/SNAPSHOT_MANIFEST.json --month 2023-07 --report docs/Q2_LABEL_SANITY.md --artifact data/snapshots/q2_label_sanity_2023-07.parquet`: PASS.
+- Label rows: 1556; none rate 0.00%; top label sigmoid 34.25%; no Q2 kill or single-label warning fired.
+- Distribution: sigmoid 533, sine 520, power_shift 214, linear 143, hinge 137, exponential 9.
+- Post-task QA: `pytest -q` 32 passed in 26.62s.
+
+## [2026-07-03T10:10:58Z] Q2/GATE
+- Q2 gate criteria re-checked: synthetic smoke already PASS from B-001; real-label sanity PASS; `none` rate is below 30%; top label is below 70%.
+- Re-read QC_AUDIT.md Master Checklist delta: N-06 dictionary identifiability now has live-data sanity evidence with no `none` flood and no single-label degeneracy; N-13 remains green with 32 local tests.
+- Gate result: Q2-PASS.
