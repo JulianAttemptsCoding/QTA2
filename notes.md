@@ -26,3 +26,24 @@
 - Daily bars for CS: PASS; 3500 rows from 2023-01-03 through 2026-06-30.
 - Assets enumeration: PASS via paper API endpoint; 11382 active tradable US equities on allowed exchanges.
 - Post-task QA: `pytest -q` 23 passed in 21.94s.
+
+## [2026-07-03T09:14:09Z] Q0/B-003
+- Consulted `gcloud ... --help` output for Artifact Registry create/describe, Cloud Build submit, billing project describe, and Vertex custom-job create flags before executing commands.
+- Verified billing: `gcloud billing projects describe project-c779f701-1a49-4a58-b54 --format=json` returned billingEnabled true.
+- Created Artifact Registry Docker repo `analogdex` in us-central1 after describe returned NOT_FOUND.
+- Added `docker/Dockerfile`, `cloudbuild.yaml`, `.dockerignore`, `.gcloudignore`, and `analogdex.infra.vertex_worker`.
+- Verified Cloud Build upload manifest excluded `.env`, data/raw, and data/snapshots.
+- Ran Cloud Build command: `gcloud builds submit . --config=cloudbuild.yaml --substitutions=_IMAGE_URI=us-central1-docker.pkg.dev/project-c779f701-1a49-4a58-b54/analogdex/worker:20260703-085551 --project=project-c779f701-1a49-4a58-b54`.
+- Cloud Build ID: 4ede92d7-b93d-4e0f-a6a9-22bc36767e00; image digest sha256:7e8e3d210fde91f7f2e179d477800cbd8d348eb15d21b182cbc21e8333a00241.
+- First Vertex create attempt failed before launch because unquoted PowerShell comma parsing caused an invalid worker-pool-spec; fixed by quoting worker-pool-spec and args.
+- Ran Vertex probe create command: `gcloud ai custom-jobs create --region=us-central1 --project=project-c779f701-1a49-4a58-b54 --display-name=analogdex-q0-probe-20260703-085551 --worker-pool-spec="machine-type=n2-standard-4,replica-count=1,container-image-uri=us-central1-docker.pkg.dev/project-c779f701-1a49-4a58-b54/analogdex/worker:20260703-085551" --args="--task=probe,--sleep-seconds=300" --format=json`.
+- Vertex probe job: projects/987318647780/locations/us-central1/customJobs/8095434743555817472; state JOB_STATE_SUCCEEDED; start 2026-07-03T09:04:27Z; end 2026-07-03T09:09:30Z.
+- Cloud Logging marker confirmed: `ANALOGDEX_VERTEX_PROBE: PASS`.
+- Budget estimate recorded in BUDGET.md using n2-standard-4 on-demand assumption $0.25/hr for 0.0842 wall hours; estimated Vertex cost $0.03 cumulative.
+- `gcloud ai custom-jobs list` with active analogdex filter returned []; no Vertex jobs left pending/running.
+- Post-task QA: `pytest -q` 25 passed in 22.66s.
+
+## [2026-07-03T09:14:09Z] Q0/GATE
+- Q0 gate criteria re-checked: B-001 local install/tests/smoke script PASS with documented missing `make` executable caveat; B-002 Alpaca data gate PASS; B-003 Cloud Build + Vertex probe PASS.
+- Re-read QC_AUDIT.md Master Checklist delta: N-04 and N-10 remain designed controls pending Q1/Q4/Q5 artifacts, but Q0 data/feed prerequisites are now satisfied; N-14 improved from plan-only to Cloud Build/Vertex probe verified. Heavy Q3 jobs still must use Vertex CPU and require a spot/scheduling solution before launch.
+- Gate result: Q0-PASS.

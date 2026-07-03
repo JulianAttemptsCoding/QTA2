@@ -1,8 +1,8 @@
 {
   "phase": "Q0",
-  "last_completed_task": "B-002",
+  "last_completed_task": "B-003",
   "active_jobs": [],
-  "budget_est_usd": 0.0,
+  "budget_est_usd": 0.03,
   "blockers": [],
   "verdict": null
 }
