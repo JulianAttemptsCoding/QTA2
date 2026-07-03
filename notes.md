@@ -107,3 +107,21 @@
 - Official Google docs checked for Spot custom training: use REST/Python scheduling strategy `SPOT` in `jobSpec.scheduling`; the current `gcloud ai custom-jobs create --help` did not expose a spot flag.
 - Heavy-compute guard: the full fit sweep and kNN control will be launched only as Vertex custom jobs; no local full-sample fit/kNN execution.
 - QA: `pytest -q` 35 passed in 46.11s.
+
+## [2026-07-03T10:20:45Z] Q3/B-301-LAUNCH
+- Cloud Build ID ef87d616-80ff-4ae8-9bb6-1b85d3ef7711 built image `us-central1-docker.pkg.dev/project-c779f701-1a49-4a58-b54/analogdex/worker:20260703-101702`; digest sha256:7e848950aea42e13e14b99f212f74221a2a5bb62fa01d399a1bd6d9fa28a0576.
+- Wrote and uploaded RunManifest `manifest_q3_20260703T101954Z_fit.json` to `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z/`.
+- Dry-run request body confirmed `jobSpec.scheduling.strategy = SPOT`.
+- Launched Vertex Spot fit sweep on n2-standard-16: projects/987318647780/locations/us-central1/customJobs/9220032828631154688.
+- Args: `--task=fit-sweep`, snapshot `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/snapshots/q1_20260703T095527Z`, output `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T101954Z`.
+
+## [2026-07-03T10:32:56Z] Q3/B-301-POLL
+- 10-minute roll-up: fit job projects/987318647780/locations/us-central1/customJobs/9220032828631154688 remains JOB_STATE_PENDING.
+- No Vertex compute spend accrues while pending. No local heavy computation started.
+
+## [2026-07-03T10:41:44Z] Q3/B-301-RETRY1
+- Fit job projects/987318647780/locations/us-central1/customJobs/9220032828631154688 failed with worker exit status 2 after provisioning.
+- Cloud Logging showed `vertex_worker.py: error: unrecognized arguments: --snapshot-gcs-uri ... --out-gcs-prefix ...`.
+- Root cause: worker parser did not pass unknown task-specific args through to the task script.
+- Fix: switched `analogdex.infra.vertex_worker` to `parse_known_args()` and added parser pass-through test.
+- QA after fix: `pytest -q` 36 passed in 48.57s.

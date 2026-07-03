@@ -9,6 +9,15 @@ def test_vertex_worker_probe_fast(capsys):
 
 
 def test_vertex_worker_parser_defaults():
-    args = build_parser().parse_args([])
+    args, rest = build_parser().parse_known_args([])
     assert args.task == "probe"
     assert args.sleep_seconds == 300
+    assert rest == []
+
+
+def test_vertex_worker_parser_passes_task_args():
+    args, rest = build_parser().parse_known_args(
+        ["--task=fit-sweep", "--snapshot-gcs-uri=gs://b/s", "--out-gcs-prefix=gs://b/o"]
+    )
+    assert args.task == "fit-sweep"
+    assert rest == ["--snapshot-gcs-uri=gs://b/s", "--out-gcs-prefix=gs://b/o"]

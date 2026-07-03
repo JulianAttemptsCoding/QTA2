@@ -19,7 +19,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="AnalogDex Vertex CPU worker")
     parser.add_argument("--task", choices=["probe", "fit-sweep", "knn-windows"], default="probe")
     parser.add_argument("--sleep-seconds", type=int, default=300)
-    parser.add_argument("task_args", nargs=argparse.REMAINDER)
     return parser
 
 
@@ -40,11 +39,11 @@ def run_probe(sleep_seconds: int) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    args, task_args = build_parser().parse_known_args(argv)
     if args.task == "probe":
         return run_probe(args.sleep_seconds)
     if args.task == "fit-sweep":
-        sys_argv = ["scripts/q3_fit_sweep.py", *args.task_args]
+        sys_argv = ["scripts/q3_fit_sweep.py", *task_args]
         import sys
         old = sys.argv
         try:
@@ -54,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
             sys.argv = old
         return 0
     if args.task == "knn-windows":
-        sys_argv = ["scripts/q3_knn_windows.py", *args.task_args]
+        sys_argv = ["scripts/q3_knn_windows.py", *task_args]
         import sys
         old = sys.argv
         try:
