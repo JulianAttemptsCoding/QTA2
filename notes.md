@@ -334,3 +334,9 @@
 - Rows 1-9 are dictionary configs, row 10 raw-shape kNN control, rows 11-13 momentum/AR(1)/HKS baselines; placebo remains a validity check and is not selectable.
 - No Q4 statistics computed before this entry.
 - Post-task QA: `pytest -q` 38 passed in 34.21s.
+
+## [2026-07-03T16:47:00Z] Q4/B-402-PREP
+- Implemented shared Q4/Q5 evaluation helpers plus `scripts/q4_cpcv_eval.py` and `scripts/q5_holdout_once.py`.
+- Added unit tests for registered trial counting, actual-`bar_idx` momentum geometry, non-overlap execution, and cost-aware daily scoring.
+- QA before Q4 statistics: `pytest -q` 42 passed in 29.42s.
+- No Q4 statistics computed before this implementation QA entry.
