@@ -328,3 +328,9 @@
 - Q3 reconciliation PASS: expected fit shards 280, actual fit shards 280; expected kNN ticker shards 20, actual kNN ticker shards 20; expected/actual fit rows 69,665; expected/actual kNN rows 69,665; zero missing or mismatched shards.
 - Reread QC_AUDIT.md Master Checklist at gate: N-14 Vertex-CPU/manifests/budget now PASS for Q3; N-04 same-session/leakage remains PASS under corrected bar-index geometry; no negative deltas.
 - Post-task QA: `pytest -q` 38 passed in 26.89s.
+
+## [2026-07-03T16:36:00Z] Q4/B-401
+- Confirmed `docs/TRIALS.md` has exactly 13 registered trial rows before computing any Q4 in-sample statistic.
+- Rows 1-9 are dictionary configs, row 10 raw-shape kNN control, rows 11-13 momentum/AR(1)/HKS baselines; placebo remains a validity check and is not selectable.
+- No Q4 statistics computed before this entry.
+- Post-task QA: `pytest -q` 38 passed in 34.21s.
