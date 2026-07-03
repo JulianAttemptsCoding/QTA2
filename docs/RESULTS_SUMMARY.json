@@ -1,0 +1,236 @@
+{
+  "baseline_scores": {
+    "ar1": {
+      "abstain_rate": 0.0,
+      "gross_sharpe": -1.0006293386965728,
+      "gross_total_return": -0.0346090687272137,
+      "h": 24,
+      "hit": 0.49622222222222223,
+      "ic": -0.019589675738105772,
+      "net_sharpe": -41.93856671441115,
+      "net_total_return": -0.8177392119017308,
+      "rows": 8995,
+      "signals": 8995,
+      "trades": 4500,
+      "trial": "ar1_h24"
+    },
+    "hks": {
+      "abstain_rate": 0.0,
+      "gross_sharpe": 1.0652554512210426,
+      "gross_total_return": 0.04553446564153374,
+      "h": 24,
+      "hit": 0.5117777777777778,
+      "ic": 0.006992732922024466,
+      "net_sharpe": -35.02415555083104,
+      "net_total_return": -0.8024911493542952,
+      "rows": 8995,
+      "signals": 8995,
+      "trades": 4500,
+      "trial": "hks_h24"
+    },
+    "momentum": {
+      "abstain_rate": 0.0,
+      "gross_sharpe": 0.0047001844525904396,
+      "gross_total_return": -0.000813022529793761,
+      "h": 24,
+      "hit": 0.49333333333333335,
+      "ic": -0.011290686244846299,
+      "net_sharpe": -34.027755382607324,
+      "net_total_return": -0.8113062351419096,
+      "rows": 8995,
+      "signals": 8995,
+      "trades": 4500,
+      "trial": "momentum_h24"
+    }
+  },
+  "criteria": {
+    "dm_beats_ar1": false,
+    "dm_beats_momentum": true,
+    "dsr_ge_0_95": false,
+    "ic_ci_excludes_zero": false,
+    "net_return_ge_spy": false
+  },
+  "dm_ar1": {
+    "dm": 0.48315782728273005,
+    "n": 7493,
+    "p": 0.628983677019854
+  },
+  "dm_momentum": {
+    "dm": -10.142322593755436,
+    "n": 7493,
+    "p": 0.0
+  },
+  "dsr": 0.0,
+  "holdout": {
+    "end": "2026-06-30",
+    "start": "2025-07-01"
+  },
+  "ic": -0.012385417635286222,
+  "ic_ci": [
+    -0.03523399648940197,
+    0.010508368144397318
+  ],
+  "phase": "Q5",
+  "placebo_score": {
+    "abstain_rate": 0.17732073374096724,
+    "gross_sharpe": -0.8037324415806215,
+    "gross_total_return": -0.01755432748047392,
+    "h": 24,
+    "hit": 0.5,
+    "ic": -0.014955279458170729,
+    "net_sharpe": -30.252390411014026,
+    "net_total_return": -0.5761070373949859,
+    "rows": 8995,
+    "signals": 7400,
+    "trades": 2278,
+    "trial": "placebo_k2_h24"
+  },
+  "raw_knn_score": {
+    "abstain_rate": 0.0,
+    "gross_sharpe": 1.4899400563277518,
+    "gross_total_return": 0.04602218718937112,
+    "h": 12,
+    "hit": 0.500556049822064,
+    "ic": -0.0030307669704854757,
+    "net_sharpe": -68.02354444276756,
+    "net_total_return": -0.9630184227222108,
+    "rows": 13488,
+    "signals": 13488,
+    "trades": 8992,
+    "trial": "raw_knn_h12"
+  },
+  "spy_buy_hold_total_return": 0.22250961774576394,
+  "sr_var_across_trials": 77.84023590074824,
+  "ticker_robustness": [
+    {
+      "ic": 0.007726023399884092,
+      "long_short_bias": 0.0,
+      "signals": 418,
+      "ticker": "AAPL"
+    },
+    {
+      "ic": -0.007126214093426408,
+      "long_short_bias": 0.009501187648456057,
+      "signals": 421,
+      "ticker": "ADBE"
+    },
+    {
+      "ic": -0.06509076901735884,
+      "long_short_bias": -0.007246376811594203,
+      "signals": 414,
+      "ticker": "AMD"
+    },
+    {
+      "ic": -0.0453027421225642,
+      "long_short_bias": -0.019230769230769232,
+      "signals": 416,
+      "ticker": "AMZN"
+    },
+    {
+      "ic": 0.04300530228245499,
+      "long_short_bias": -0.014669926650366748,
+      "signals": 409,
+      "ticker": "AVGO"
+    },
+    {
+      "ic": -0.022590113451159445,
+      "long_short_bias": -0.04739336492890995,
+      "signals": 422,
+      "ticker": "COIN"
+    },
+    {
+      "ic": 0.004225537100603771,
+      "long_short_bias": -0.057356608478802994,
+      "signals": 401,
+      "ticker": "COST"
+    },
+    {
+      "ic": 0.03496991872476436,
+      "long_short_bias": -0.004889975550122249,
+      "signals": 409,
+      "ticker": "CSCO"
+    },
+    {
+      "ic": 0.006417676164684364,
+      "long_short_bias": -0.002380952380952381,
+      "signals": 420,
+      "ticker": "GOOGL"
+    },
+    {
+      "ic": -0.014339784760137426,
+      "long_short_bias": -0.0387409200968523,
+      "signals": 413,
+      "ticker": "INTC"
+    },
+    {
+      "ic": -0.06155138950450632,
+      "long_short_bias": -0.060240963855421686,
+      "signals": 415,
+      "ticker": "META"
+    },
+    {
+      "ic": 0.01610678700322775,
+      "long_short_bias": -0.047961630695443645,
+      "signals": 417,
+      "ticker": "MSFT"
+    },
+    {
+      "ic": 0.049823514978996584,
+      "long_short_bias": 0.03950617283950617,
+      "signals": 405,
+      "ticker": "MU"
+    },
+    {
+      "ic": -0.0012164616225535756,
+      "long_short_bias": 0.01583710407239819,
+      "signals": 442,
+      "ticker": "NVDA"
+    },
+    {
+      "ic": -0.0013106663454036753,
+      "long_short_bias": -0.019230769230769232,
+      "signals": 416,
+      "ticker": "PYPL"
+    },
+    {
+      "ic": -0.0431622208095839,
+      "long_short_bias": -0.059665871121718374,
+      "signals": 419,
+      "ticker": "QCOM"
+    },
+    {
+      "ic": -0.10378251364221273,
+      "long_short_bias": -0.024213075060532687,
+      "signals": 413,
+      "ticker": "TSLA"
+    },
+    {
+      "ic": -0.01647035432935434,
+      "long_short_bias": -0.04491725768321513,
+      "signals": 423,
+      "ticker": "TXN"
+    }
+  ],
+  "verdict": "PARKED-CONFIRMED",
+  "winner": {
+    "cv_median_net_sharpe": -14.038860802114762,
+    "h": 24,
+    "k": 2,
+    "trial": "dictionary_k2_h24",
+    "trial_id": 6
+  },
+  "winner_score": {
+    "abstain_rate": 0.16698165647581986,
+    "gross_sharpe": 0.7546812541477256,
+    "gross_total_return": 0.015668758301057295,
+    "h": 24,
+    "hit": 0.5086363636363637,
+    "ic": -0.012385417635286222,
+    "net_sharpe": -26.499740330296177,
+    "net_total_return": -0.5469268138101864,
+    "rows": 8995,
+    "signals": 7493,
+    "trades": 2200,
+    "trial": "dictionary_k2_h24"
+  }
+}

@@ -349,3 +349,14 @@
 - Q5 DSR input variance across the 13 CV-median Sharpes: 77.840236.
 - Weak/negative CV performance is not a kill; per PLAN, Q5 runs once regardless.
 - Post-task QA: `pytest -q` 42 passed in 28.56s.
+
+## [2026-07-03T17:35:00Z] Q5/B-501-B-502
+- Ran one-shot holdout with frozen Q4 winner trial 6 `dictionary_k2_h24` over 2025-07-01 to 2026-06-30.
+- Wrote `docs/RESULTS.md` and `docs/RESULTS_SUMMARY.json`.
+- Holdout criteria: IC -0.0124 with 95% CI [-0.0352, 0.0105] failed; DM vs momentum passed (p=0.0000) but DM vs AR(1) failed (p=0.6290); DSR 0.0000 failed; net total return -0.5469 failed vs SPY buy-and-hold 0.2225.
+- Verdict: PARKED-CONFIRMED. This is a successful protocol completion and not a failure.
+- Repro gate: reran Q4 and Q5 into `runs/repro/`; `docs/Q4_CV_SUMMARY.json` exactly matched `runs/repro/Q4_CV_SUMMARY.json`; `docs/RESULTS_SUMMARY.json` exactly matched `runs/repro/RESULTS_SUMMARY.json`.
+- Vertex reconciliation at end: no active AnalogDex Vertex jobs pending/running.
+- Final budget estimate: 2.22, below the 10.00 hard stop.
+- Final QA: `pytest -q` 42 passed in 29.62s.
+- Closing state: Q0 through Q5 complete; no remaining protocol tasks. If this thread must resume, re-paste this same prompt and continue from STATE.json verdict PARKED-CONFIRMED.
