@@ -73,3 +73,15 @@
 - Snapshot row counts: 5-min raw 2783793; daily OHLC 17500; session_frame 1363393; ticker-session groups 17500.
 - Snapshot hashes in `data/snapshots/SNAPSHOT_MANIFEST.json`: bars_5min_raw 869a32e24cd180fdab80bd234fecd16d8e7eecd6f541e24a8f37d864dfe94a54; daily_ohlc 8ee2b591e2d9b77143d19d304360a2bfab76174952e15845d760f1b655809ea6; session_frame 8500425f3621c288c5da92170466ca6b59036292c680a706393124ae647449ab; universe 6016a9713a0b279e63c6cc7be697bdd8824503108a98b41750bcf5fc6dc3af11.
 - Post-task QA: `pytest -q` 29 passed in 24.17s; after manifest session-count refresh, `pytest -q` 29 passed in 25.32s.
+
+## [2026-07-03T10:02:07Z] Q1/B-103
+- Implemented `scripts/q1_leakage_checks.py` and `analogdex.data.leakage` for same-session forward-horizon spot checks.
+- Added unit test coverage for finite forward-return geometry.
+- Ran `pytest -q`: 30 passed in 29.36s.
+- Ran `python scripts/q1_leakage_checks.py --manifest data/snapshots/SNAPSHOT_MANIFEST.json --n 20 --seed 103 --report docs/Q1_LEAKAGE_REPORT.md`: PASS.
+- Sampled checks: 240 horizon checks across 20 sampled sessions; every finite fwd_h matched an in-session horizon and every beyond-close horizon was non-finite.
+
+## [2026-07-03T10:02:07Z] Q1/GATE
+- Q1 gate criteria re-checked: universe frozen in commit 678eaa0 before full 5-minute snapshot pull; canonical snapshots hashed and uploaded to GCS under run id q1_20260703T095527Z; leakage checks pass.
+- Re-read QC_AUDIT.md Master Checklist delta: N-04 same-session geometry now has live snapshot spot-check evidence in addition to unit tests; N-07 universe selection is frozen from presample ADV; N-15 raw data remains gitignored with only universe and manifest committed.
+- Gate result: Q1-PASS.
