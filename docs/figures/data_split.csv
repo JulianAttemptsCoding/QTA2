@@ -1,0 +1,4 @@
+split,start,end,role
+Presample universe ranking,2023-01-03,2023-06-30,Ranks top-18 by median daily dollar volume; freezes universe
+In-sample / CPCV,2023-07-03,2025-06-30,"Builds CV libraries, selects winner across 13 registered trials"
+Holdout,2025-07-01,2026-06-30,One-shot final test and verdict
