@@ -1,0 +1,9 @@
+# Registered dictionary constants (mirrors src/analogdex/funcs.py + symbols.py).
+window_bars: 36            # 3h of 5-min bars, right edge = t(now), same-session only
+anchors: [36, 48, 60, 72]  # 1-indexed bars; anchor SLOT is part of the state (HKS control)
+horizons_bars: [6, 12, 24]
+families: [linear, exponential, logistic, gompertz, power_shift, sine, hinge]
+excluded_by_protocol: [tan, inverse]     # poles -> unidentifiable labels (PROTOCOL A-2)
+complexity_penalty: 0.05
+linear_tiebreak: 0.90
+full_session_min_bars: 70

@@ -1,0 +1,6 @@
+# Registered universe + sample windows (mirrors src/analogdex/data/universe.py).
+presample: {start: 2023-01-03, end: 2023-06-30}   # liquidity ranking window
+in_sample: {start: 2023-07-03, end: 2025-06-30}
+holdout:   {start: 2025-07-01, end: 2026-06-30}   # touched exactly once (Q5)
+n_stocks: 18
+context_only: [SPY, QQQ]   # benchmark/context, never traded

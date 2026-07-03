@@ -1,0 +1,11 @@
+# Registered evaluation constants.
+k_history: [1, 2, 3]
+half_life_days: 60
+embargo_days: 1
+min_eff_count: 30
+p_enter: 0.55
+cpcv: {n_groups: 6, n_test_groups: 2, n_splits: 15}
+bootstrap: {block_days: 10, reps: 2000}
+knn_raw: {k: 50}
+costs: {fees_per_side: 0.00001, min_half_spread: 0.00005, estimator: corwin_schultz_monthly}
+trials_file: docs/TRIALS.md      # n_trials for DSR = row count there
