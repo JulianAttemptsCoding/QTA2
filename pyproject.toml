@@ -3,7 +3,7 @@ name = "analogdex"
 version = "0.1.0"
 description = "Pre-registered falsification study: function-dictionary / analog-library medium-frequency forecasting"
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "requests>=2.31", "pyyaml>=6.0", "pyarrow>=15.0"]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "requests>=2.31", "pyyaml>=6.0", "pyarrow>=15.0", "google-cloud-storage>=2.14"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]

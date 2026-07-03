@@ -99,3 +99,11 @@
 - Q2 gate criteria re-checked: synthetic smoke already PASS from B-001; real-label sanity PASS; `none` rate is below 30%; top label is below 70%.
 - Re-read QC_AUDIT.md Master Checklist delta: N-06 dictionary identifiability now has live-data sanity evidence with no `none` flood and no single-label degeneracy; N-13 remains green with 32 local tests.
 - Gate result: Q2-PASS.
+
+## [2026-07-03T10:17:02Z] Q3/PREP
+- Implemented Vertex-only Q3 workers: `scripts/q3_fit_sweep.py` for ticker-quarter fit shards and `scripts/q3_knn_windows.py` for ticker kNN window shards.
+- Added GCS helpers, Q3 shard/window helpers, a REST-based Vertex Spot submitter, and a Q3 RunManifest writer.
+- Added `google-cloud-storage>=2.14` to dependencies for worker-side GCS access.
+- Official Google docs checked for Spot custom training: use REST/Python scheduling strategy `SPOT` in `jobSpec.scheduling`; the current `gcloud ai custom-jobs create --help` did not expose a spot flag.
+- Heavy-compute guard: the full fit sweep and kNN control will be launched only as Vertex custom jobs; no local full-sample fit/kNN execution.
+- QA: `pytest -q` 35 passed in 46.11s.

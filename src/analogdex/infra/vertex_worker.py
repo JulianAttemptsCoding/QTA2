@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import platform
+import runpy
 import time
 
 import analogdex
@@ -16,8 +17,9 @@ import analogdex
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="AnalogDex Vertex CPU worker")
-    parser.add_argument("--task", choices=["probe"], default="probe")
+    parser.add_argument("--task", choices=["probe", "fit-sweep", "knn-windows"], default="probe")
     parser.add_argument("--sleep-seconds", type=int, default=300)
+    parser.add_argument("task_args", nargs=argparse.REMAINDER)
     return parser
 
 
@@ -41,6 +43,26 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.task == "probe":
         return run_probe(args.sleep_seconds)
+    if args.task == "fit-sweep":
+        sys_argv = ["scripts/q3_fit_sweep.py", *args.task_args]
+        import sys
+        old = sys.argv
+        try:
+            sys.argv = sys_argv
+            runpy.run_path("scripts/q3_fit_sweep.py", run_name="__main__")
+        finally:
+            sys.argv = old
+        return 0
+    if args.task == "knn-windows":
+        sys_argv = ["scripts/q3_knn_windows.py", *args.task_args]
+        import sys
+        old = sys.argv
+        try:
+            sys.argv = sys_argv
+            runpy.run_path("scripts/q3_knn_windows.py", run_name="__main__")
+        finally:
+            sys.argv = old
+        return 0
     raise AssertionError(f"unhandled task {args.task}")
 
 
