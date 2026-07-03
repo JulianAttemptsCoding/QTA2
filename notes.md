@@ -314,3 +314,17 @@
 - Terminal group job states: g1/g2/g3/g4 all JOB_STATE_SUCCEEDED.
 - Job wall hours for budget ledger: g1 0.79, g2 0.78, g3 1.19, g4 2.68 at $0.25/hr assumption; cumulative Vertex estimate now 2.18.
 - Post-task QA: `pytest -q` 38 passed in 31.42s.
+
+## [2026-07-03T16:25:06Z] Q3/B-302-LAUNCH
+- Wrote and uploaded RunManifest `manifest_q3_20260703T132735Z_knn.json` to `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T132735Z/`.
+- Launched Vertex Spot raw-shape kNN window job on n2-standard-32: projects/987318647780/locations/us-central1/customJobs/4285055207265533952.
+- Args: `--task=knn-windows`, snapshot `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/snapshots/q1_20260703T095527Z`, output `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T132735Z`.
+- Returned job spec confirms `jobSpec.scheduling.strategy = SPOT`; no local heavy computation started.
+
+## [2026-07-03T16:33:00Z] Q3/B-302
+- Raw-shape kNN control complete on Vertex Spot CPU; no local kNN heavy computation run.
+- Job projects/987318647780/locations/us-central1/customJobs/4285055207265533952 reached JOB_STATE_SUCCEEDED; wall hours 0.08 at $0.50/hr assumption; cumulative Vertex estimate now 2.22.
+- Final GCS kNN shard count: 20 of expected 20 `knn_*.parquet` files under `gs://project-c779f701-1a49-4a58-b54-analogdex/analogdex/shards/q3_20260703T132735Z/`.
+- Q3 reconciliation PASS: expected fit shards 280, actual fit shards 280; expected kNN ticker shards 20, actual kNN ticker shards 20; expected/actual fit rows 69,665; expected/actual kNN rows 69,665; zero missing or mismatched shards.
+- Reread QC_AUDIT.md Master Checklist at gate: N-14 Vertex-CPU/manifests/budget now PASS for Q3; N-04 same-session/leakage remains PASS under corrected bar-index geometry; no negative deltas.
+- Post-task QA: `pytest -q` 38 passed in 26.89s.
