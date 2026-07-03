@@ -7,3 +7,11 @@
 - .env presence check by key name only: APCA_API_KEY_ID PRESENT; APCA_API_SECRET_KEY PRESENT.
 - .gitignore contains .env; will verify with git check-ignore before first commit.
 - Rule reminder: heavy computation remains on Vertex CPU custom jobs only; local machine is orchestration, data snapshotting, stats, docs, and tests.
+
+## [2026-07-03T08:51:18Z] Q0/B-001
+- Ran `python -m pip install -e ".[dev]"`: success.
+- Ran `pytest -q`: 19 passed in 28.59s.
+- Ran `make smoke`: failed because no `make`, `mingw32-make`, or `nmake` command is installed/on PATH in this Windows shell.
+- Attempted environment repair: `conda install -y -c conda-forge make` reported transaction verification errors; `choco install make -y --no-progress` failed without elevated permissions/lock access.
+- Ran direct smoke command `python scripts/q2_fit_smoke.py`: planted sigmoid-label fraction 0.82; real hit-rate 1.00 on n=7; placebo n=0; printed `GATE Q2 SMOKE: PASS`.
+- QA: code-level B-001 checks are green; exact `make smoke` wrapper remains an environment-tooling caveat, not a study hard blocker under section 10.
