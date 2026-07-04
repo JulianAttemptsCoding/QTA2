@@ -17,7 +17,7 @@ import analogdex
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="AnalogDex Vertex CPU worker")
-    parser.add_argument("--task", choices=["probe", "fit-sweep", "knn-windows"], default="probe")
+    parser.add_argument("--task", choices=["probe", "fit-sweep", "knn-windows", "shape-transition"], default="probe")
     parser.add_argument("--sleep-seconds", type=int, default=300)
     return parser
 
@@ -59,6 +59,16 @@ def main(argv: list[str] | None = None) -> int:
         try:
             sys.argv = sys_argv
             runpy.run_path("scripts/q3_knn_windows.py", run_name="__main__")
+        finally:
+            sys.argv = old
+        return 0
+    if args.task == "shape-transition":
+        sys_argv = ["scripts/shape_transition_vertex_worker.py", *task_args]
+        import sys
+        old = sys.argv
+        try:
+            sys.argv = sys_argv
+            runpy.run_path("scripts/shape_transition_vertex_worker.py", run_name="__main__")
         finally:
             sys.argv = old
         return 0

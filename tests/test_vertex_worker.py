@@ -17,7 +17,7 @@ def test_vertex_worker_parser_defaults():
 
 def test_vertex_worker_parser_passes_task_args():
     args, rest = build_parser().parse_known_args(
-        ["--task=fit-sweep", "--snapshot-gcs-uri=gs://b/s", "--out-gcs-prefix=gs://b/o"]
+        ["--task=shape-transition", "--snapshot-gcs-uri=gs://b/s", "--out-gcs-prefix=gs://b/o"]
     )
-    assert args.task == "fit-sweep"
+    assert args.task == "shape-transition"
     assert rest == ["--snapshot-gcs-uri=gs://b/s", "--out-gcs-prefix=gs://b/o"]

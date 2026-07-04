@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .env
 data/raw/
+data/shape_transition/
 data/snapshots/*
 !data/snapshots/universe.json
 !data/snapshots/SNAPSHOT_MANIFEST.json

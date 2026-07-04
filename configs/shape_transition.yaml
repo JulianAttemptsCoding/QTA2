@@ -1,0 +1,102 @@
+experiment:
+  name: shape_transition_under100b
+  created_utc: "2026-07-03T22:27:51Z"
+  objective: "Non-deep sequence persistence test over function-dictionary shapes."
+  timeframe: "5Min"
+  feed: "sip"
+  start: "2024-01-02"
+  burn_in_end: "2024-06-28"
+  backtest_start: "2024-07-01"
+  end: "2026-06-30"
+  context_only: ["SPY", "QQQ"]
+  max_market_cap_usd: 100000000000
+  market_cap_snapshot:
+    timestamp_utc: "2026-07-03T22:27:51Z"
+    source: "Public quote/finance lookup; values are used only to freeze an under-100B candidate pool."
+  tradable_symbols:
+    - ABNB
+    - AFRM
+    - ASTS
+    - BE
+    - BKR
+    - CART
+    - CELH
+    - CHWY
+    - CLSK
+    - COIN
+    - CSX
+    - CVNA
+    - DDOG
+    - DKNG
+    - DOCU
+    - DVN
+    - ENPH
+    - ENTG
+    - ESTC
+    - FANG
+    - FSLR
+    - GTLB
+    - HAL
+    - HIMS
+    - IONQ
+    - JOBY
+    - LCID
+    - LULU
+    - MARA
+    - MCHP
+    - MDB
+    - MDLZ
+    - MPWR
+    - MRNA
+    - NET
+    - NXPI
+    - OKTA
+    - ON
+    - OXY
+    - PARA
+    - PATH
+    - PINS
+    - PLUG
+    - PYPL
+    - QRVO
+    - RBLX
+    - RIOT
+    - RIVN
+    - RKLB
+    - ROKU
+    - RUN
+    - SEDG
+    - SLB
+    - SMCI
+    - SNOW
+    - SOFI
+    - SQ
+    - SWKS
+    - TEAM
+    - TER
+    - TOST
+    - TTD
+    - TWLO
+    - UPST
+    - W
+    - WBD
+    - WDAY
+    - WULF
+    - ZM
+    - ZS
+
+model_grid:
+  memory: [2, 3]
+  horizons_bars: [12, 24]
+  half_life_days: [45, 90]
+  min_eff_count: [30, 50]
+  p_enter: [0.57]
+  min_abs_signal: [0.0005, 0.0010]
+  loss_bins: 3
+  embargo_days: 1
+
+scoring:
+  min_backtest_sessions_per_ticker: 400
+  benchmark: "equal-initial-weight buy-and-hold over active tradable pool"
+  nonoverlap: true
+  cost_model: "existing Corwin-Schultz monthly half-spread plus fees"

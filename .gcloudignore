@@ -4,6 +4,7 @@
 *.egg-info
 __pycache__
 data/raw
+data/shape_transition
 data/snapshots
 runs
 *.jsonl
