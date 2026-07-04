@@ -50,6 +50,14 @@ The backtest answer is harsh: the library does not discover directional persiste
 
 CSV: `docs/figures/shape_transition_return_over_time.csv`
 
+## Gross Return Without Fees
+
+The best sequence model's no-fee gross return was only **+0.87%** over the full backtest. That confirms the core problem is not merely fee accounting: the gross edge is nearly flat before costs.
+
+![Shape-transition gross cumulative return](figures/shape_transition_gross_return_over_time.png)
+
+CSV: `docs/figures/shape_transition_gross_return_over_time.csv`
+
 ## QA
 
 - Archived the pre-experiment repo state on `codex/shape-library-nondeep-research`.
